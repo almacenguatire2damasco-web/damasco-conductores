@@ -1,4 +1,3 @@
-```javascript
 const CACHE_NAME = "damasco-conductores-v1";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
@@ -22,4 +21,3 @@ self.addEventListener("fetch", event => {
     caches.match(event.request).then(cached => cached || fetch(event.request).catch(() => caches.match("./index.html")))
   );
 });
-```
