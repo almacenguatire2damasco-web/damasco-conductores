@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Damasco Logística — Conductores</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --brand: #1e3a5f;
+      --brand-text: #ffffff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --info: #1d4ed8;
+      --info-bg: #dbeafe;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --patio: #0f766e;
+      --patio-bg: #ccfbf1;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --brand: #2563eb;
+        --brand-text: #ffffff;
+        --ok: #4ade80;
+        --ok-bg: rgba(21, 128, 61, 0.25);
+        --info: #60a5fa;
+        --info-bg: rgba(29, 78, 216, 0.25);
+        --warn: #fbbf24;
+        --warn-bg: rgba(180, 83, 9, 0.28);
+        --err: #f87171;
+        --err-bg: rgba(185, 28, 28, 0.28);
+        --patio: #2dd4bf;
+        --patio-bg: rgba(15, 118, 110, 0.28);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .app-header {
+      background: var(--brand);
+      color: var(--brand-text);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+    .app-header h1 { margin: 0; font-size: 16px; font-weight: 700; }
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      white-space: nowrap;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+    .dot.off { background: #fbbf24; }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 12px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .placa-title { font-size: 18px; font-weight: 800; letter-spacing: 0.4px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--info-bg);
+      color: var(--info);
+    }
+    .badge.patio { background: var(--patio-bg); color: var(--patio); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.err { background: var(--err-bg); color: var(--err); }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--brand);
+      border: none;
+      color: var(--brand-text);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 380px) { .grid-2 { grid-template-columns: 1fr; } }
+    label.field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+    }
+    input.upper { text-transform: uppercase; font-weight: 700; }
+    .actions { display: flex; flex-direction: column; gap: 9px; }
+    .action-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.06s ease;
+    }
+    .action-btn:active { transform: scale(0.985); }
+    .action-btn small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    .action-btn.patio { background: var(--patio-bg); border-color: var(--patio); }
+    .action-btn.ok { background: var(--ok-bg); border-color: var(--ok); }
+    .action-btn.info { background: var(--info-bg); border-color: var(--info); }
+    .action-btn.warn { background: var(--warn-bg); border-color: var(--warn); }
+    .action-btn.err { background: var(--err-bg); border-color: var(--err); }
+    .action-btn:disabled { opacity: 0.6; cursor: wait; }
+    .alert-box {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .alert-box.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+    .alert-box.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+    .alert-box.err { background: var(--err-bg); color: var(--err); border-color: var(--err); }
+    .hist-item {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .hist-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .hidden { display: none !important; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .btn-row { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Damasco Logística</h1>
+      <div style="font-size: 11px; opacity: 0.85;">Reporte de Conductores</div>
+    </div>
+    <div class="conn-pill" id="connPill">
+      <span class="dot" id="connDot"></span>
+      <span id="connText">En línea</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Aviso si falta URL -->
+    <div id="noUrlBanner" class="alert-box warn hidden">
+      Falta configurar la URL del servidor (Apps Script). Toca <strong>"Configurar"</strong> abajo para pegarla.
+    </div>
+
+    <!-- Perfil / Unidad -->
+    <section class="card">
+      <div class="row-between">
+        <div>
+          <div class="muted">Unidad activa</div>
+          <div class="placa-title" id="lblPlaca">SIN CONFIGURAR</div>
+          <div class="muted" id="lblDriver">Toca "Cambiar" para guardar tu placa y nombre</div>
+        </div>
+        <button type="button" class="btn-ghost" id="btnToggleProfile">Cambiar</button>
+      </div>
+
+      <div class="row-between" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
+        <span class="muted">Estatus actual</span>
+        <span class="badge" id="lblStatus">SIN REPORTE</span>
+      </div>
+
+      <!-- Formulario de Perfil -->
+      <div id="profileBox" class="stack hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
+        <div class="muted" style="font-weight: 700; color: var(--text);">Tus datos (se guardan una sola vez en este teléfono)</div>
+        <div class="grid-2">
+          <label class="field">Placa Vehículo *
+            <input id="inPlaca" class="upper" type="text" placeholder="Ej: A92AR8P" />
+          </label>
+          <label class="field">Tipo de Vehículo *
+            <select id="inTipo">
+              <option value="Gandola">Gandola</option>
+              <option value="Camión">Camión</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">Nombre y Apellido *
+            <input id="inNombre" type="text" placeholder="Ej: Carlos Pérez" />
+          </label>
+          <label class="field">ID Conductor (opcional)
+            <input id="inIdCond" class="upper" type="text" placeholder="Ej: IDC-045" />
+          </label>
+        </div>
+        <label class="field">Empresa Transporte
+          <input id="inEmpresa" type="text" placeholder="Ej: Flety, Alfa 2023, Damasco..." />
+        </label>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="btnCancelProfile">Cerrar</button>
+          <button type="button" class="btn-primary" id="btnSaveProfile">Guardar datos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cendis y Guía -->
+    <section class="card stack">
+      <div class="grid-2">
+        <label class="field">Patio / Cendis
+          <select id="inCendis">
+            <option value="G2">G2 (Patio principal)</option>
+            <option value="G1">G1</option>
+            <option value="G4">G4</option>
+            <option value="G5">G5</option>
+            <option value="LY">LY (La Yaguara)</option>
+            <option value="Care">Care</option>
+            <option value="ALMACEN CUA">ALMACEN CUA</option>
+            <option value="CEDIS TECNO">CEDIS TECNO</option>
+            <option value="SERV GENERALES">SERV GENERALES</option>
+            <option value="VENTAS ONLINE">VENTAS ONLINE</option>
+          </select>
+        </label>
+        <label class="field">N° de Guía
+          <input id="inGuia" type="text" inputmode="numeric" placeholder="Ej: 458921" />
+        </label>
+      </div>
+      <div class="muted">En <strong>"Llegó a patio"</strong> y <strong>"Avería / Retraso"</strong> la guía es opcional.</div>
+    </section>
+
+    <!-- Feedback -->
+    <div id="feedback" class="alert-box hidden"></div>
+
+    <!-- Cola Offline -->
+    <section id="pendingCard" class="card hidden" style="border-color: var(--warn);">
+      <div class="row-between">
+        <div>
+          <strong style="font-size: 13px;">Pendientes sin señal: <span id="pendingCount">0</span></strong>
+          <div class="muted">Se enviarán solos al recuperar cobertura</div>
+        </div>
+        <button type="button" class="btn-primary" id="btnSync" style="padding: 8px 12px; font-size: 12px;">Reintentar</button>
+      </div>
+    </section>
+
+    <!-- 6 Botones de Acción -->
+    <section class="actions">
+      <button type="button" class="action-btn patio" data-action="Llego a patio - Disponible" data-status="DISPONIBLE EN PATIO">
+        <span>1. Llegó a patio (Disponible)<small>Listo para asignación y carga</small></span>
+        <span>🅿️</span>
+      </button>
+
+      <button type="button" class="action-btn ok" data-action="Salió de planta" data-status="EN RUTA">
+        <span>2. Salió de planta<small>Inició viaje hacia cliente</small></span>
+        <span>🟢</span>
+      </button>
+
+      <button type="button" class="action-btn info" data-action="Llegó a cliente" data-status="EN CLIENTE">
+        <span>3. Llegó a cliente<small>En destino esperando descarga</small></span>
+        <span>🔵</span>
+      </button>
+
+      <button type="button" class="action-btn warn" data-action="Inició descarga" data-status="DESCARGANDO">
+        <span>4. Inició descarga<small>Comenzó recepción de mercancía</small></span>
+        <span>🟡</span>
+      </button>
+
+      <button type="button" class="action-btn ok" data-action="Descarga completada" data-status="DESCARGA COMPLETADA">
+        <span>5. Descarga completada<small>Entrega finalizada</small></span>
+        <span>✅</span>
+      </button>
+
+      <button type="button" class="action-btn err" id="btnOpenIncident">
+        <span>6. Avería / Retraso<small>Reportar falla, caucho, cola o bloqueo</small></span>
+        <span>🔴</span>
+      </button>
+    </section>
+
+    <!-- Panel de Incidencia -->
+    <section id="incidentBox" class="card stack hidden" style="border-color: var(--err);">
+      <div style="font-weight: 700; font-size: 14px;">Motivo de Avería / Retraso</div>
+      <label class="field">Categoría
+        <select id="inMotivo">
+          <option value="CI-004 | Falla mecánica del vehículo">CI-004 · Falla mecánica del vehículo</option>
+          <option value="CI-015 | Caucho / Neumático dañado">CI-015 · Caucho / Neumático dañado</option>
+          <option value="CI-016 | Cola / Espera de combustible">CI-016 · Cola / Espera de combustible</option>
+          <option value="CI-014 | Retraso en la descarga en destino final">CI-014 · Retraso en descarga en destino</option>
+          <option value="CI-011 | Bloqueo en ruta">CI-011 · Bloqueo en ruta / tráfico / alcabala</option>
+          <option value="CI-002 | Redireccionamiento por falta de espacio">CI-002 · Tienda sin espacio</option>
+          <option value="CI-003 | Redireccionamiento por cierre de tienda">CI-003 · Tienda cerrada</option>
+          <option value="CI-005 | Conductor indispuesto">CI-005 · Conductor indispuesto</option>
+          <option value="CI-012 | Accidente">CI-012 · Accidente</option>
+          <option value="CI-013 | Otro">CI-013 · Otro</option>
+        </select>
+      </label>
+      <label class="field">Observación breve (opcional)
+        <input id="inNota" type="text" placeholder="Ej: sin caucho repuesto cerca de Caucagua" />
+      </label>
+      <div class="btn-row">
+        <button type="button" class="btn-ghost" id="btnCancelIncident">Cancelar</button>
+        <button type="button" class="btn-primary" id="btnSendIncident" style="background: #b91c1c;">Enviar reporte</button>
+      </div>
+    </section>
+
+    <!-- Últimos reportes -->
+    <section class="card">
+      <div class="row-between" style="margin-bottom: 6px;">
+        <strong style="font-size: 13px;">Últimos reportes en este teléfono</strong>
+        <button type="button" class="btn-ghost" id="btnToggleConfig" style="padding: 4px 8px; font-size: 11px;">Configurar</button>
+      </div>
+      <div id="historyList" class="muted">Aún no has enviado reportes.</div>
+
+      <!-- Configuración oculta del servidor -->
+      <div id="configBox" class="stack hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
+        <label class="field">URL de Google Apps Script (/exec)
+          <input id="inApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="font-size: 12px;" />
+        </label>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="btnClearHist">Borrar historial local</button>
+          <button type="button" class="btn-primary" id="btnSaveApi" style="padding: 8px 12px; font-size: 12px;">Guardar URL</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // PEGA AQUÍ TU URL DE APPS SCRIPT ANTES DE SUBIRLO A GITHUB PAGES:
+    // Ejemplo: const DEFAULT_API_URL = "https://script.google.com/macros/s/ABC123/exec";
+    // =========================================================================
+    const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbzynYtHgCF774_1pNa11AK8QOMA4CnysksCF7VNjYdV1iEDTTE5oNP3dwP_jaPnwYu8/exec";
+
+    const K_PROFILE = "damasco_pwa_profile_v1";
+    const K_HISTORY = "damasco_pwa_history_v1";
+    const K_PENDING = "damasco_pwa_pending_v1";
+    const K_API     = "damasco_pwa_api_v1";
+    const K_GUIA    = "damasco_pwa_last_guia_v1";
+
+    const $ = id => document.getElementById(id);
+
+    let profile = JSON.parse(localStorage.getItem(K_PROFILE) || "null");
+    let history = JSON.parse(localStorage.getItem(K_HISTORY) || "[]");
+    let pending = JSON.parse(localStorage.getItem(K_PENDING) || "[]");
+    let sending = false;
+
+    function getApiUrl() {
+      const saved = (localStorage.getItem(K_API) || "").trim();
+      return saved || DEFAULT_API_URL.trim();
+    }
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function nowStr() {
+      const d = new Date();
+      return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+    function makeEventId() {
+      const rnd = Math.floor(Math.random() * 900 + 100);
+      return `EVT-${Date.now()}-${rnd}`;
+    }
+
+    function saveAll() {
+      if (profile) localStorage.setItem(K_PROFILE, JSON.stringify(profile));
+      localStorage.setItem(K_HISTORY, JSON.stringify(history.slice(-30)));
+      localStorage.setItem(K_PENDING, JSON.stringify(pending));
+    }
+
+    function showFeedback(msg, type) {
+      const el = $("feedback");
+      el.className = `alert-box ${type || "ok"}`;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function updateConnUI() {
+      const isOnline = navigator.onLine;
+      $("connDot").className = isOnline ? "dot" : "dot off";
+      $("connText").textContent = isOnline ? "En línea" : "Sin señal";
+      $("noUrlBanner").classList.toggle("hidden", Boolean(getApiUrl()));
+      $("pendingCount").textContent = String(pending.length);
+      $("pendingCard").classList.toggle("hidden", pending.length === 0);
+    }
+
+    function statusClass(status) {
+      if (status === "DISPONIBLE EN PATIO") return "badge patio";
+      if (status === "EN RUTA" || status === "DESCARGA COMPLETADA") return "badge ok";
+      if (status === "DESCARGANDO") return "badge warn";
+      if (status === "AVERÍA / RETRASO") return "badge err";
+      return "badge";
+    }
+
+    function renderProfile() {
+      if (!profile || !profile.placa) {
+        $("lblPlaca").textContent = "SIN CONFIGURAR";
+        $("lblDriver").textContent = 'Toca "Cambiar" para guardar tu placa y nombre';
+        $("profileBox").classList.remove("hidden");
+      } else {
+        $("lblPlaca").textContent = `${profile.placa} · ${profile.tipo}`;
+        const parts = [profile.nombre];
+        if (profile.idConductor) parts.push(`(${profile.idConductor})`);
+        if (profile.empresa) parts.push(`· ${profile.empresa}`);
+        $("lblDriver").textContent = parts.join(" ");
+        $("inPlaca").value = profile.placa;
+        $("inTipo").value = profile.tipo;
+        $("inNombre").value = profile.nombre;
+        $("inIdCond").value = profile.idConductor || "";
+        $("inEmpresa").value = profile.empresa || "";
+      }
+      const last = pending.length ? pending[pending.length - 1] : history[history.length - 1];
+      const lbl = $("lblStatus");
+      if (last) {
+        lbl.textContent = last.status;
+        lbl.className = statusClass(last.status);
+      } else {
+        lbl.textContent = "SIN REPORTE";
+        lbl.className = "badge";
+      }
+    }
+
+    function renderHistory() {
+      const box = $("historyList");
+      if (!history.length) {
+        box.textContent = "Aún no has enviado reportes.";
+        box.className = "muted";
+        return;
+      }
+      box.className = "";
+      box.innerHTML = [...history].reverse().slice(0, 8).map(ev => `
+        <div class="hist-item">
+          <div>
+            <div style="font-weight: 700;">${escapeHtml(ev.accion)}</div>
+            <div class="muted">${escapeHtml(ev.cendis)}${ev.guia ? " · Guía " + escapeHtml(ev.guia) : ""}${ev.motivo ? " · " + escapeHtml(ev.motivo.split("|").pop().trim()) : ""}</div>
+          </div>
+          <div class="muted" style="text-align: right; white-space: nowrap;">
+            <div>${escapeHtml((ev.fechaCelular || "").split(" ")[1] || "")}</div>
+            <div>${ev._pend ? "Pendiente" : "Enviado ✓"}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function setButtonsDisabled(flag) {
+      document.querySelectorAll(".action-btn, #btnSendIncident, #btnSync").forEach(b => { b.disabled = flag; });
+    }
+
+    async function postEvents(batch) {
+      const url = getApiUrl();
+      if (!url) throw new Error("NO_URL");
+      // Apps Script Web Apps accept text/plain POST without CORS preflight
+      await fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ eventos: batch })
+      });
+      return true;
+    }
+
+    async function recordAction(accion, status, motivo = "", nota = "") {
+      if (sending) return;
+      if (!profile || !profile.placa) {
+        $("profileBox").classList.remove("hidden");
+        showFeedback("Primero guarda tu placa y nombre.", "warn");
+        $("inPlaca").focus();
+        return;
+      }
+      const guia = $("inGuia").value.trim();
+      const cendis = $("inCendis").value;
+      const needsGuia = accion !== "Llego a patio - Disponible" && accion !== "Avería / Retraso";
+      if (needsGuia && !guia) {
+        showFeedback(`Ingresa el N° de Guía antes de reportar "${accion}".`, "warn");
+        $("inGuia").focus();
+        return;
+      }
+      if (guia) localStorage.setItem(K_GUIA, guia);
+
+      const ev = {
+        id: makeEventId(),
+        fechaCelular: nowStr(),
+        idConductor: profile.idConductor || "",
+        nombre: profile.nombre,
+        placa: profile.placa,
+        tipo: profile.tipo,
+        empresa: profile.empresa || "",
+        cendis,
+        guia,
+        accion,
+        status,
+        motivo,
+        nota,
+        origen: navigator.onLine ? "App Android" : "Cola Offline"
+      };
+
+      const url = getApiUrl();
+      if (!url) {
+        showFeedback("Pega primero la URL de Apps Script en 'Configurar'.", "warn");
+        $("configBox").classList.remove("hidden");
+        return;
+      }
+
+      if (!navigator.onLine) {
+        pending.push(ev);
+        history.push({ ...ev, _pend: true });
+        saveAll();
+        updateConnUI();
+        renderProfile();
+        renderHistory();
+        showFeedback(`Sin señal: "${accion}" guardado en el teléfono. Se enviará al recuperar cobertura.`, "warn");
+        return;
+      }
+
+      sending = true;
+      setButtonsDisabled(true);
+      try {
+        await postEvents([ev]);
+        history.push({ ...ev, _pend: false });
+        if (accion === "Descarga completada") {
+          $("inGuia").value = "";
+          localStorage.removeItem(K_GUIA);
+        }
+        saveAll();
+        renderProfile();
+        renderHistory();
+        showFeedback(`Reporte enviado ✓ · ${accion}`, "ok");
+      } catch (err) {
+        ev.origen = "Cola Offline";
+        pending.push(ev);
+        history.push({ ...ev, _pend: true });
+        saveAll();
+        updateConnUI();
+        renderProfile();
+        renderHistory();
+        showFeedback("No se pudo conectar. Guardado en cola para reintentar.", "warn");
+      } finally {
+        sending = false;
+        setButtonsDisabled(false);
+      }
+    }
+
+    async function syncPending() {
+      if (sending || !pending.length || !navigator.onLine || !getApiUrl()) return;
+      sending = true;
+      setButtonsDisabled(true);
+      try {
+        const batch = pending.map(ev => ({ ...ev, origen: "Sync Offline" }));
+        await postEvents(batch);
+        const sentIds = new Set(pending.map(ev => ev.id));
+        history = history.map(h => sentIds.has(h.id) ? { ...h, _pend: false } : h);
+        const count = pending.length;
+        pending = [];
+        saveAll();
+        updateConnUI();
+        renderProfile();
+        renderHistory();
+        showFeedback(`Sincronizados ${count} reporte(s) pendiente(s) ✓`, "ok");
+      } catch (err) {
+        showFeedback("Aún sin conexión estable con el servidor. Intenta de nuevo luego.", "warn");
+      } finally {
+        sending = false;
+        setButtonsDisabled(false);
+      }
+    }
+
+    // Eventos UI
+    $("btnToggleProfile").addEventListener("click", () => $("profileBox").classList.toggle("hidden"));
+    $("btnCancelProfile").addEventListener("click", () => $("profileBox").classList.add("hidden"));
+    $("btnSaveProfile").addEventListener("click", () => {
+      const placa = $("inPlaca").value.replace(/[\s\.]+/g, "").toUpperCase();
+      const nombre = $("inNombre").value.trim();
+      if (!placa || !nombre) {
+        showFeedback("La placa y el nombre son obligatorios.", "warn");
+        return;
+      }
+      profile = {
+        placa,
+        tipo: $("inTipo").value,
+        nombre,
+        idConductor: $("inIdCond").value.trim().toUpperCase(),
+        empresa: $("inEmpresa").value.trim()
+      };
+      saveAll();
+      renderProfile();
+      $("profileBox").classList.add("hidden");
+      showFeedback("Datos guardados en este teléfono ✓", "ok");
+    });
+
+    document.querySelectorAll(".action-btn[data-action]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        $("incidentBox").classList.add("hidden");
+        recordAction(btn.dataset.action, btn.dataset.status);
+      });
+    });
+
+    $("btnOpenIncident").addEventListener("click", () => $("incidentBox").classList.toggle("hidden"));
+    $("btnCancelIncident").addEventListener("click", () => $("incidentBox").classList.add("hidden"));
+    $("btnSendIncident").addEventListener("click", () => {
+      const motivo = $("inMotivo").value;
+      const nota = $("inNota").value.trim();
+      $("incidentBox").classList.add("hidden");
+      $("inNota").value = "";
+      recordAction("Avería / Retraso", "AVERÍA / RETRASO", motivo, nota);
+    });
+
+    $("btnSync").addEventListener("click", syncPending);
+    $("btnToggleConfig").addEventListener("click", () => $("configBox").classList.toggle("hidden"));
+    $("btnSaveApi").addEventListener("click", () => {
+      const val = $("inApiUrl").value.trim();
+      localStorage.setItem(K_API, val);
+      updateConnUI();
+      showFeedback(val ? "URL guardada ✓" : "URL borrada.", val ? "ok" : "warn");
+    });
+    $("btnClearHist").addEventListener("click", () => {
+      history = [];
+      saveAll();
+      renderProfile();
+      renderHistory();
+      showFeedback("Historial local limpio.", "ok");
+    });
+
+    window.addEventListener("online", () => { updateConnUI(); syncPending(); });
+    window.addEventListener("offline", updateConnUI);
+
+    // Inicializar
+    $("inApiUrl").value = getApiUrl();
+    const lastGuia = localStorage.getItem(K_GUIA);
+    if (lastGuia) $("inGuia").value = lastGuia;
+    updateConnUI();
+    renderProfile();
+    renderHistory();
+
+    // Service Worker para abrir sin señal
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
