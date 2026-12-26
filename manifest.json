@@ -1,0 +1,12 @@
+```json
+{
+  "name": "Damasco Logística - Conductores",
+  "short_name": "Damasco App",
+  "description": "Reporte rápido de llegadas, salidas, descargas e incidencias de flota",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1e3a5f",
+  "orientation": "portrait"
+}
+```
