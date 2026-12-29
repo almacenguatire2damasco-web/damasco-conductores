@@ -28,6 +28,10 @@
       --err-bg: #fee2e2;
       --patio: #0f766e;
       --patio-bg: #ccfbf1;
+      --violet: #6d28d9;
+      --violet-bg: #ede9fe;
+      --orange: #c2410c;
+      --orange-bg: #ffedd5;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -48,6 +52,10 @@
         --err-bg: rgba(185, 28, 28, 0.28);
         --patio: #2dd4bf;
         --patio-bg: rgba(15, 118, 110, 0.28);
+        --violet: #c4b5fd;
+        --violet-bg: rgba(109, 40, 217, 0.28);
+        --orange: #fdba74;
+        --orange-bg: rgba(194, 65, 12, 0.28);
       }
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -63,7 +71,7 @@
     .app-header {
       background: var(--brand);
       color: var(--brand-text);
-      padding: 14px 16px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -71,7 +79,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
     }
     .app-header h1 { margin: 0; font-size: 16px; font-weight: 700; }
     .conn-pill {
@@ -90,7 +98,7 @@
     .container {
       max-width: 520px;
       margin: 0 auto;
-      padding: 12px 12px 32px;
+      padding: 12px 12px 36px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -101,12 +109,24 @@
       border-radius: 14px;
       padding: 14px;
     }
+    .assign-card {
+      background: var(--violet-bg);
+      border: 2px solid var(--violet);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .assign-title { font-size: 12px; font-weight: 800; color: var(--violet); text-transform: uppercase; letter-spacing: 0.4px; }
+    .assign-cendis { font-size: 20px; font-weight: 800; }
+    .assign-msg { font-size: 14px; font-weight: 500; }
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .muted { color: var(--muted); font-size: 12px; }
     .placa-title { font-size: 18px; font-weight: 800; letter-spacing: 0.4px; }
     .badge {
       display: inline-block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
@@ -114,6 +134,8 @@
       color: var(--info);
     }
     .badge.patio { background: var(--patio-bg); color: var(--patio); }
+    .badge.asig { background: var(--violet-bg); color: var(--violet); }
+    .badge.load { background: var(--orange-bg); color: var(--orange); }
     .badge.ok { background: var(--ok-bg); color: var(--ok); }
     .badge.warn { background: var(--warn-bg); color: var(--warn); }
     .badge.err { background: var(--err-bg); color: var(--err); }
@@ -121,7 +143,7 @@
       background: transparent;
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 9px;
       font-size: 12px;
       font-weight: 600;
@@ -137,10 +159,10 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 380px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    @media (max-width: 360px) { .grid-2 { grid-template-columns: 1fr; } }
     label.field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
-    input, select, textarea {
+    input, select {
       width: 100%;
       padding: 11px 12px;
       border-radius: 10px;
@@ -151,11 +173,19 @@
       font-family: inherit;
     }
     input.upper { text-transform: uppercase; font-weight: 700; }
-    .actions { display: flex; flex-direction: column; gap: 9px; }
+    .group-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 4px 2px 2px;
+    }
+    .actions { display: flex; flex-direction: column; gap: 8px; }
     .action-btn {
       width: 100%;
       text-align: left;
-      padding: 15px 14px;
+      padding: 14px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: var(--card);
@@ -172,11 +202,16 @@
     .action-btn:active { transform: scale(0.985); }
     .action-btn small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
     .action-btn.patio { background: var(--patio-bg); border-color: var(--patio); }
+    .action-btn.cendis { background: var(--violet-bg); border-color: var(--violet); }
+    .action-btn.load { background: var(--orange-bg); border-color: var(--orange); }
     .action-btn.ok { background: var(--ok-bg); border-color: var(--ok); }
     .action-btn.info { background: var(--info-bg); border-color: var(--info); }
     .action-btn.warn { background: var(--warn-bg); border-color: var(--warn); }
     .action-btn.err { background: var(--err-bg); border-color: var(--err); }
-    .action-btn:disabled { opacity: 0.6; cursor: wait; }
+    .action-btn.next-step {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 45%, transparent);
+    }
+    .action-btn:disabled { opacity: 0.55; cursor: wait; }
     .alert-box {
       padding: 11px 13px;
       border-radius: 10px;
@@ -196,6 +231,17 @@
       font-size: 13px;
     }
     .hist-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .times-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+    }
+    .times-grid strong { display: block; font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
     .stack { display: flex; flex-direction: column; gap: 10px; }
     .btn-row { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
@@ -205,7 +251,7 @@
   <header class="app-header">
     <div>
       <h1>Damasco Logística</h1>
-      <div style="font-size: 11px; opacity: 0.85;">Reporte de Conductores</div>
+      <div style="font-size: 11px; opacity: 0.85;">App Conductores v2</div>
     </div>
     <div class="conn-pill" id="connPill">
       <span class="dot" id="connDot"></span>
@@ -216,8 +262,19 @@
   <main class="container">
     <!-- Aviso si falta URL -->
     <div id="noUrlBanner" class="alert-box warn hidden">
-      Falta configurar la URL del servidor (Apps Script). Toca <strong>"Configurar"</strong> abajo para pegarla.
+      Falta la URL del servidor (Apps Script). Toca <strong>"Configurar"</strong> abajo para pegarla.
     </div>
+
+    <!-- Tarjeta de Asignación de Sala de Control -->
+    <section id="assignBanner" class="assign-card hidden">
+      <div class="row-between">
+        <span class="assign-title">📢 Mensaje de Sala de Control</span>
+        <span class="muted" id="assignTime"></span>
+      </div>
+      <div class="assign-cendis">Ir a cargar a: <span id="assignCendis">—</span></div>
+      <div class="assign-msg" id="assignMsg">Sin observaciones adicionales.</div>
+      <div class="muted" id="assignGuiaRow"></div>
+    </section>
 
     <!-- Perfil / Unidad -->
     <section class="card">
@@ -232,7 +289,17 @@
 
       <div class="row-between" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
         <span class="muted">Estatus actual</span>
-        <span class="badge" id="lblStatus">SIN REPORTE</span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="badge" id="lblStatus">SIN REPORTE</span>
+          <button type="button" class="btn-ghost" id="btnCheckAsig" style="padding: 4px 8px; font-size: 11px;">↻ Buscar</button>
+        </div>
+      </div>
+
+      <!-- Resumen de horas de carga del ciclo actual -->
+      <div id="timesBar" class="times-grid hidden">
+        <div>Llegada Cendis<strong id="tLleg">—</strong></div>
+        <div>Inicio Carga<strong id="tIni">—</strong></div>
+        <div>Fin Carga<strong id="tFin">—</strong></div>
       </div>
 
       <!-- Formulario de Perfil -->
@@ -288,7 +355,7 @@
           <input id="inGuia" type="text" inputmode="numeric" placeholder="Ej: 458921" />
         </label>
       </div>
-      <div class="muted">En <strong>"Llegó a patio"</strong> y <strong>"Avería / Retraso"</strong> la guía es opcional.</div>
+      <div class="muted">En <strong>Patio</strong>, <strong>Cendis / Carga</strong> y <strong>Avería</strong> la guía es opcional.</div>
     </section>
 
     <!-- Feedback -->
@@ -305,35 +372,60 @@
       </div>
     </section>
 
-    <!-- 6 Botones de Acción -->
+    <!-- Botones agrupados -->
     <section class="actions">
+      <div class="group-label">Etapa 1 · Patio y Carga en Cendis</div>
+
       <button type="button" class="action-btn patio" data-action="Llego a patio - Disponible" data-status="DISPONIBLE EN PATIO">
-        <span>1. Llegó a patio (Disponible)<small>Listo para asignación y carga</small></span>
+        <span>1. Llegó a patio (Disponible)<small>Listo para que Sala de Control te asigne Cendis</small></span>
         <span>🅿️</span>
       </button>
 
+      <button type="button" class="action-btn cendis" data-action="Llegó al Cendis" data-status="EN CENDIS">
+        <span>2. Llegó al Cendis<small>Confirma tu llegada al Cendis asignado</small></span>
+        <span>🏭</span>
+      </button>
+
+      <div class="grid-2">
+        <button type="button" class="action-btn load" data-action="Inició carga" data-status="CARGANDO">
+          <span>3. Inició carga<small>Registra hora inicio</small></span>
+          <span>⏱️</span>
+        </button>
+
+        <button type="button" class="action-btn patio" data-action="Fin de carga" data-status="CARGA FINALIZADA">
+          <span>4. Fin de carga<small>Registra hora fin</small></span>
+          <span>📦</span>
+        </button>
+      </div>
+
       <button type="button" class="action-btn ok" data-action="Salió de planta" data-status="EN RUTA">
-        <span>2. Salió de planta<small>Inició viaje hacia cliente</small></span>
+        <span>5. Salió de planta<small>Requiere N° de guía · Inicia ruta</small></span>
         <span>🟢</span>
       </button>
 
-      <button type="button" class="action-btn info" data-action="Llegó a cliente" data-status="EN CLIENTE">
-        <span>3. Llegó a cliente<small>En destino esperando descarga</small></span>
-        <span>🔵</span>
-      </button>
+      <div class="group-label">Etapa 2 · Ruta y Entrega</div>
 
-      <button type="button" class="action-btn warn" data-action="Inició descarga" data-status="DESCARGANDO">
-        <span>4. Inició descarga<small>Comenzó recepción de mercancía</small></span>
-        <span>🟡</span>
-      </button>
+      <div class="grid-2">
+        <button type="button" class="action-btn info" data-action="Llegó a cliente" data-status="EN CLIENTE">
+          <span>6. Llegó a cliente<small>Arribo a tienda</small></span>
+          <span>🔵</span>
+        </button>
+
+        <button type="button" class="action-btn warn" data-action="Inició descarga" data-status="DESCARGANDO">
+          <span>7. Inició descarga<small>En recepción</small></span>
+          <span>🟡</span>
+        </button>
+      </div>
 
       <button type="button" class="action-btn ok" data-action="Descarga completada" data-status="DESCARGA COMPLETADA">
-        <span>5. Descarga completada<small>Entrega finalizada</small></span>
+        <span>8. Descarga completada<small>Finaliza entrega actual</small></span>
         <span>✅</span>
       </button>
 
+      <div class="group-label">Novedad</div>
+
       <button type="button" class="action-btn err" id="btnOpenIncident">
-        <span>6. Avería / Retraso<small>Reportar falla, caucho, cola o bloqueo</small></span>
+        <span>9. Avería / Retraso<small>Falla mecánica, caucho, cola o bloqueo</small></span>
         <span>🔴</span>
       </button>
     </section>
@@ -372,7 +464,6 @@
       </div>
       <div id="historyList" class="muted">Aún no has enviado reportes.</div>
 
-      <!-- Configuración oculta del servidor -->
       <div id="configBox" class="stack hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
         <label class="field">URL de Google Apps Script (/exec)
           <input id="inApiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="font-size: 12px;" />
@@ -386,10 +477,6 @@
   </main>
 
   <script>
-    // =========================================================================
-    // PEGA AQUÍ TU URL DE APPS SCRIPT ANTES DE SUBIRLO A GITHUB PAGES:
-    // Ejemplo: const DEFAULT_API_URL = "https://script.google.com/macros/s/ABC123/exec";
-    // =========================================================================
     const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbzynYtHgCF774_1pNa11AK8QOMA4CnysksCF7VNjYdV1iEDTTE5oNP3dwP_jaPnwYu8/exec";
 
     const K_PROFILE = "damasco_pwa_profile_v1";
@@ -397,42 +484,54 @@
     const K_PENDING = "damasco_pwa_pending_v1";
     const K_API     = "damasco_pwa_api_v1";
     const K_GUIA    = "damasco_pwa_last_guia_v1";
+    const K_ASIG_TS = "damasco_pwa_last_asig_ts_v2";
+    const K_TIMES   = "damasco_pwa_times_v2";
 
     const $ = id => document.getElementById(id);
 
     let profile = JSON.parse(localStorage.getItem(K_PROFILE) || "null");
     let history = JSON.parse(localStorage.getItem(K_HISTORY) || "[]");
     let pending = JSON.parse(localStorage.getItem(K_PENDING) || "[]");
+    let cycleTimes = JSON.parse(localStorage.getItem(K_TIMES) || "{}");
+    let remoteUnidad = null;
     let sending = false;
+    let checking = false;
 
     function getApiUrl() {
       const saved = (localStorage.getItem(K_API) || "").trim();
       return saved || DEFAULT_API_URL.trim();
     }
-
     function pad2(n) { return String(n).padStart(2, "0"); }
     function nowStr() {
       const d = new Date();
       return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
     }
+    function onlyHour(txt) {
+      if (!txt) return "—";
+      const parts = String(txt).split(" ");
+      return parts.length > 1 ? parts[1].slice(0, 5) : String(txt);
+    }
     function makeEventId() {
       const rnd = Math.floor(Math.random() * 900 + 100);
       return `EVT-${Date.now()}-${rnd}`;
     }
-
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
     function saveAll() {
       if (profile) localStorage.setItem(K_PROFILE, JSON.stringify(profile));
       localStorage.setItem(K_HISTORY, JSON.stringify(history.slice(-30)));
       localStorage.setItem(K_PENDING, JSON.stringify(pending));
+      localStorage.setItem(K_TIMES, JSON.stringify(cycleTimes));
     }
-
     function showFeedback(msg, type) {
       const el = $("feedback");
       el.className = `alert-box ${type || "ok"}`;
       el.textContent = msg;
       el.classList.remove("hidden");
     }
-
     function updateConnUI() {
       const isOnline = navigator.onLine;
       $("connDot").className = isOnline ? "dot" : "dot off";
@@ -441,15 +540,49 @@
       $("pendingCount").textContent = String(pending.length);
       $("pendingCard").classList.toggle("hidden", pending.length === 0);
     }
-
     function statusClass(status) {
-      if (status === "DISPONIBLE EN PATIO") return "badge patio";
+      if (status === "DISPONIBLE EN PATIO" || status === "CARGA FINALIZADA") return "badge patio";
+      if (status === "ASIGNADO A CENDIS" || status === "EN CENDIS") return "badge asig";
+      if (status === "CARGANDO") return "badge load";
       if (status === "EN RUTA" || status === "DESCARGA COMPLETADA") return "badge ok";
       if (status === "DESCARGANDO") return "badge warn";
       if (status === "AVERÍA / RETRASO") return "badge err";
       return "badge";
     }
-
+    function highlightNextStep(status) {
+      document.querySelectorAll(".action-btn").forEach(b => b.classList.remove("next-step"));
+      const map = {
+        "ASIGNADO A CENDIS": "Llegó al Cendis",
+        "EN CENDIS": "Inició carga",
+        "CARGANDO": "Fin de carga",
+        "CARGA FINALIZADA": "Salió de planta",
+        "EN RUTA": "Llegó a cliente",
+        "EN CLIENTE": "Inició descarga",
+        "DESCARGANDO": "Descarga completada",
+        "DESCARGA COMPLETADA": "Llego a patio - Disponible"
+      };
+      const nextAction = map[status];
+      if (!nextAction) return;
+      const btn = document.querySelector(`.action-btn[data-action="${nextAction}"]`);
+      if (btn) btn.classList.add("next-step");
+    }
+    function renderTimes() {
+      const hasAny = cycleTimes.llegada || cycleTimes.inicio || cycleTimes.fin;
+      $("timesBar").classList.toggle("hidden", !hasAny);
+      $("tLleg").textContent = onlyHour(cycleTimes.llegada);
+      $("tIni").textContent = onlyHour(cycleTimes.inicio);
+      $("tFin").textContent = onlyHour(cycleTimes.fin);
+    }
+    function renderAssignmentBanner() {
+      const u = remoteUnidad;
+      const show = u && u.cendisAsignado && ["ASIGNADO A CENDIS", "EN CENDIS", "CARGANDO", "CARGA FINALIZADA"].includes(u.estatus);
+      $("assignBanner").classList.toggle("hidden", !show);
+      if (!show) return;
+      $("assignCendis").textContent = u.cendisAsignado;
+      $("assignTime").textContent = onlyHour(u.horaAsignacion);
+      $("assignMsg").textContent = u.mensajeControl || "Dirígete al Cendis indicado para iniciar la carga.";
+      $("assignGuiaRow").textContent = u.guia ? `Guía asignada: ${u.guia}` : "";
+    }
     function renderProfile() {
       if (!profile || !profile.placa) {
         $("lblPlaca").textContent = "SIN CONFIGURAR";
@@ -467,17 +600,20 @@
         $("inIdCond").value = profile.idConductor || "";
         $("inEmpresa").value = profile.empresa || "";
       }
-      const last = pending.length ? pending[pending.length - 1] : history[history.length - 1];
-      const lbl = $("lblStatus");
-      if (last) {
-        lbl.textContent = last.status;
-        lbl.className = statusClass(last.status);
-      } else {
-        lbl.textContent = "SIN REPORTE";
-        lbl.className = "badge";
+      const lastLocal = pending.length ? pending[pending.length - 1] : history[history.length - 1];
+      let currentStatus = lastLocal ? lastLocal.status : "SIN REPORTE";
+      if (remoteUnidad && remoteUnidad.estatus === "ASIGNADO A CENDIS" && (!lastLocal || lastLocal.status === "DISPONIBLE EN PATIO")) {
+        currentStatus = "ASIGNADO A CENDIS";
+      } else if (remoteUnidad && remoteUnidad.estatus && currentStatus === "SIN REPORTE") {
+        currentStatus = remoteUnidad.estatus;
       }
+      const lbl = $("lblStatus");
+      lbl.textContent = currentStatus;
+      lbl.className = statusClass(currentStatus);
+      highlightNextStep(currentStatus);
+      renderTimes();
+      renderAssignmentBanner();
     }
-
     function renderHistory() {
       const box = $("historyList");
       if (!history.length) {
@@ -499,21 +635,61 @@
         </div>
       `).join("");
     }
-
-    function escapeHtml(s) {
-      return String(s || "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
-    }
-
     function setButtonsDisabled(flag) {
       document.querySelectorAll(".action-btn, #btnSendIncident, #btnSync").forEach(b => { b.disabled = flag; });
+    }
+
+    // Consulta en vivo si Sala de Control asignó Cendis o envió mensaje
+    async function checkAssignment(manual) {
+      const url = getApiUrl();
+      if (!url || !profile || !profile.placa || !navigator.onLine || checking) return;
+      checking = true;
+      $("btnCheckAsig").textContent = "...";
+      try {
+        const res = await fetch(`${url}?action=estado_unidad&placa=${encodeURIComponent(profile.placa)}&_=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.ok && data.unidad) {
+          remoteUnidad = data.unidad;
+          if (data.unidad.horaLlegadaCendis) cycleTimes.llegada = data.unidad.horaLlegadaCendis;
+          if (data.unidad.horaInicioCarga) cycleTimes.inicio = data.unidad.horaInicioCarga;
+          if (data.unidad.horaFinCarga) cycleTimes.fin = data.unidad.horaFinCarga;
+
+          if (data.asignacionPendiente && data.unidad.cendisAsignado) {
+            const sel = $("inCendis");
+            if ([...sel.options].some(o => o.value === data.unidad.cendisAsignado)) {
+              sel.value = data.unidad.cendisAsignado;
+            }
+            if (data.unidad.guia && !$("inGuia").value.trim()) {
+              $("inGuia").value = data.unidad.guia;
+              localStorage.setItem(K_GUIA, data.unidad.guia);
+            }
+            const lastSeenTs = localStorage.getItem(K_ASIG_TS) || "";
+            if (data.unidad.horaAsignacion && data.unidad.horaAsignacion !== lastSeenTs) {
+              localStorage.setItem(K_ASIG_TS, data.unidad.horaAsignacion);
+              if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+              showFeedback(`📢 Nueva asignación: ir a cargar a ${data.unidad.cendisAsignado}.`, "ok");
+            } else if (manual) {
+              showFeedback(`Asignación activa: ${data.unidad.cendisAsignado}.`, "ok");
+            }
+          } else if (manual) {
+            showFeedback("Sin nuevas asignaciones por ahora.", "ok");
+          }
+          saveAll();
+          renderProfile();
+        } else if (manual) {
+          showFeedback("Sin asignaciones registradas aún para esta placa.", "ok");
+        }
+      } catch (_) {
+        if (manual) showFeedback("No se pudo consultar en este momento (revisa señal o versión v2 del script).", "warn");
+      } finally {
+        checking = false;
+        $("btnCheckAsig").textContent = "↻ Buscar";
+      }
     }
 
     async function postEvents(batch) {
       const url = getApiUrl();
       if (!url) throw new Error("NO_URL");
-      // Apps Script Web Apps accept text/plain POST without CORS preflight
       await fetch(url, {
         method: "POST",
         mode: "no-cors",
@@ -533,17 +709,43 @@
       }
       const guia = $("inGuia").value.trim();
       const cendis = $("inCendis").value;
-      const needsGuia = accion !== "Llego a patio - Disponible" && accion !== "Avería / Retraso";
-      if (needsGuia && !guia) {
+      const optionalGuia = [
+        "Llego a patio - Disponible",
+        "Llegó al Cendis",
+        "Inició carga",
+        "Fin de carga",
+        "Avería / Retraso"
+      ];
+      if (!optionalGuia.includes(accion) && !guia) {
         showFeedback(`Ingresa el N° de Guía antes de reportar "${accion}".`, "warn");
         $("inGuia").focus();
         return;
       }
       if (guia) localStorage.setItem(K_GUIA, guia);
 
+      const fechaCelular = nowStr();
+      // Actualizar tiempos locales visibles
+      if (accion === "Llego a patio - Disponible") {
+        cycleTimes = {};
+        if (remoteUnidad) remoteUnidad.estatus = "DISPONIBLE EN PATIO";
+        if (remoteUnidad) remoteUnidad.cendisAsignado = "";
+      } else if (accion === "Llegó al Cendis") {
+        cycleTimes = { llegada: fechaCelular };
+        if (remoteUnidad) remoteUnidad.estatus = "EN CENDIS";
+      } else if (accion === "Inició carga") {
+        cycleTimes.inicio = fechaCelular;
+        cycleTimes.fin = "";
+        if (remoteUnidad) remoteUnidad.estatus = "CARGANDO";
+      } else if (accion === "Fin de carga") {
+        cycleTimes.fin = fechaCelular;
+        if (remoteUnidad) remoteUnidad.estatus = "CARGA FINALIZADA";
+      } else if (accion === "Salió de planta" && remoteUnidad) {
+        remoteUnidad.estatus = "EN RUTA";
+      }
+
       const ev = {
         id: makeEventId(),
-        fechaCelular: nowStr(),
+        fechaCelular,
         idConductor: profile.idConductor || "",
         nombre: profile.nombre,
         placa: profile.placa,
@@ -572,7 +774,7 @@
         updateConnUI();
         renderProfile();
         renderHistory();
-        showFeedback(`Sin señal: "${accion}" guardado en el teléfono. Se enviará al recuperar cobertura.`, "warn");
+        showFeedback(`Sin señal: "${accion}" guardado. Se enviará al recuperar cobertura.`, "warn");
         return;
       }
 
@@ -584,12 +786,13 @@
         if (accion === "Descarga completada") {
           $("inGuia").value = "";
           localStorage.removeItem(K_GUIA);
+          cycleTimes = {};
         }
         saveAll();
         renderProfile();
         renderHistory();
-        showFeedback(`Reporte enviado ✓ · ${accion}`, "ok");
-      } catch (err) {
+        showFeedback(`Reporte enviado ✓ · ${accion} (${onlyHour(fechaCelular)})`, "ok");
+      } catch (_) {
         ev.origen = "Cola Offline";
         pending.push(ev);
         history.push({ ...ev, _pend: true });
@@ -620,8 +823,8 @@
         renderProfile();
         renderHistory();
         showFeedback(`Sincronizados ${count} reporte(s) pendiente(s) ✓`, "ok");
-      } catch (err) {
-        showFeedback("Aún sin conexión estable con el servidor. Intenta de nuevo luego.", "warn");
+      } catch (_) {
+        showFeedback("Aún sin conexión estable. Intenta de nuevo luego.", "warn");
       } finally {
         sending = false;
         setButtonsDisabled(false);
@@ -645,10 +848,12 @@
         idConductor: $("inIdCond").value.trim().toUpperCase(),
         empresa: $("inEmpresa").value.trim()
       };
+      remoteUnidad = null;
       saveAll();
       renderProfile();
       $("profileBox").classList.add("hidden");
-      showFeedback("Datos guardados en este teléfono ✓", "ok");
+      showFeedback("Datos guardados ✓ · Buscando asignaciones...", "ok");
+      checkAssignment(false);
     });
 
     document.querySelectorAll(".action-btn[data-action]").forEach(btn => {
@@ -668,6 +873,7 @@
       recordAction("Avería / Retraso", "AVERÍA / RETRASO", motivo, nota);
     });
 
+    $("btnCheckAsig").addEventListener("click", () => checkAssignment(true));
     $("btnSync").addEventListener("click", syncPending);
     $("btnToggleConfig").addEventListener("click", () => $("configBox").classList.toggle("hidden"));
     $("btnSaveApi").addEventListener("click", () => {
@@ -675,27 +881,31 @@
       localStorage.setItem(K_API, val);
       updateConnUI();
       showFeedback(val ? "URL guardada ✓" : "URL borrada.", val ? "ok" : "warn");
+      checkAssignment(true);
     });
     $("btnClearHist").addEventListener("click", () => {
       history = [];
+      cycleTimes = {};
       saveAll();
       renderProfile();
       renderHistory();
       showFeedback("Historial local limpio.", "ok");
     });
 
-    window.addEventListener("online", () => { updateConnUI(); syncPending(); });
+    window.addEventListener("online", () => { updateConnUI(); syncPending(); checkAssignment(false); });
     window.addEventListener("offline", updateConnUI);
 
-    // Inicializar
+    // Init
     $("inApiUrl").value = getApiUrl();
     const lastGuia = localStorage.getItem(K_GUIA);
     if (lastGuia) $("inGuia").value = lastGuia;
     updateConnUI();
     renderProfile();
     renderHistory();
+    checkAssignment(false);
+    // Consulta automática cada 30 s mientras la app está abierta
+    setInterval(() => { if (!document.hidden && navigator.onLine) checkAssignment(false); }, 30000);
 
-    // Service Worker para abrir sin señal
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
