@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <title>Damasco Logística — Sala de Control</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --brand: #1e3a5f;
+      --brand-text: #ffffff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --info: #1d4ed8;
+      --info-bg: #dbeafe;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --patio: #0f766e;
+      --patio-bg: #ccfbf1;
+      --violet: #6d28d9;
+      --violet-bg: #ede9fe;
+      --orange: #c2410c;
+      --orange-bg: #ffedd5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --brand: #2563eb;
+        --brand-text: #ffffff;
+        --ok: #4ade80;
+        --ok-bg: rgba(21, 128, 61, 0.25);
+        --info: #60a5fa;
+        --info-bg: rgba(29, 78, 216, 0.25);
+        --warn: #fbbf24;
+        --warn-bg: rgba(180, 83, 9, 0.28);
+        --err: #f87171;
+        --err-bg: rgba(185, 28, 28, 0.28);
+        --patio: #2dd4bf;
+        --patio-bg: rgba(15, 118, 110, 0.28);
+        --violet: #c4b5fd;
+        --violet-bg: rgba(109, 40, 217, 0.28);
+        --orange: #fdba74;
+        --orange-bg: rgba(194, 65, 12, 0.28);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    header {
+      background: var(--brand);
+      color: var(--brand-text);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header h1 { margin: 0; font-size: 17px; font-weight: 700; }
+    .hdr-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-text);
+    }
+    .btn-wa {
+      background: #15803d;
+      border-color: #15803d;
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 820px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .kpi .lbl { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 24px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .tab {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--brand); border-color: var(--brand); color: var(--brand-text); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .filters input, .filters select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .filters input { flex: 1; min-width: 200px; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: var(--bg); color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: var(--info-bg);
+      color: var(--info);
+    }
+    .badge.patio { background: var(--patio-bg); color: var(--patio); }
+    .badge.asig { background: var(--violet-bg); color: var(--violet); }
+    .badge.load { background: var(--orange-bg); color: var(--orange); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.err { background: var(--err-bg); color: var(--err); }
+    .muted { color: var(--muted); font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .hidden { display: none !important; }
+    .alert { padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); }
+    .alert.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+    .alert.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+    .alert.err { background: var(--err-bg); color: var(--err); border-color: var(--err); }
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal h2 { margin: 0; font-size: 16px; }
+    label.field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    label.field input, label.field select, label.field textarea {
+      padding: 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 14px; font-family: inherit;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Damasco Logística — Sala de Control</h1>
+      <div style="font-size: 12px; opacity: 0.85;">Seguimiento de patio, asignación de Cendis y tiempos de carga</div>
+    </div>
+    <div class="hdr-right">
+      <span id="lblUpdated">Cargando...</span>
+      <button type="button" class="btn" id="btnRefresh">↻ Actualizar</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="statusAlert" class="alert hidden"></div>
+
+    <!-- KPIs -->
+    <section class="kpis">
+      <div class="kpi"><div class="lbl">Disponibles en patio</div><div class="val" id="kPatio">0</div></div>
+      <div class="kpi"><div class="lbl">Asignados a Cendis</div><div class="val" id="kAsig">0</div></div>
+      <div class="kpi"><div class="lbl">En Cendis / Cargando</div><div class="val" id="kCarga">0</div></div>
+      <div class="kpi"><div class="lbl">En ruta / Cliente</div><div class="val" id="kRuta">0</div></div>
+      <div class="kpi"><div class="lbl">Avería / Retraso</div><div class="val" id="kAlerta">0</div></div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button type="button" class="tab active" data-filter="patio">Disponibles en Patio</button>
+      <button type="button" class="tab" data-filter="carga">Asignados y Carga</button>
+      <button type="button" class="tab" data-filter="ruta">En Ruta / Entrega</button>
+      <button type="button" class="tab" data-filter="alerta">Averías / Retrasos</button>
+      <button type="button" class="tab" data-filter="todas">Todas las Unidades</button>
+      <button type="button" class="tab" data-filter="historial">Historial Asignaciones</button>
+    </div>
+
+    <!-- Units Table -->
+    <section id="unitsCard" class="card">
+      <div class="filters">
+        <input id="qSearch" type="text" placeholder="Buscar placa, conductor o empresa..." />
+        <select id="qTipo">
+          <option value="">Todos los tipos</option>
+          <option value="Gandola">Gandola</option>
+          <option value="Camión">Camión</option>
+        </select>
+        <select id="qCendis">
+          <option value="">Todos los Cendis</option>
+          <option value="G1">G1</option>
+          <option value="G2">G2</option>
+          <option value="G4">G4</option>
+          <option value="G5">G5</option>
+          <option value="LY">LY</option>
+          <option value="Care">Care</option>
+          <option value="ALMACEN CUA">ALMACEN CUA</option>
+          <option value="CEDIS TECNO">CEDIS TECNO</option>
+          <option value="SERV GENERALES">SERV GENERALES</option>
+          <option value="VENTAS ONLINE">VENTAS ONLINE</option>
+        </select>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Unidad / Conductor</th>
+              <th>Estatus</th>
+              <th>Patio / Cendis Asig.</th>
+              <th>Guía</th>
+              <th>Llegada Cendis</th>
+              <th>Inicio / Fin Carga</th>
+              <th>Duración</th>
+              <th>Último Reporte</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="unitsBody">
+            <tr><td colspan="9" class="muted" style="text-align:center; padding: 20px;">Cargando unidades...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Assignments History Table -->
+    <section id="asigCard" class="card hidden">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Fecha Asig.</th>
+              <th>Unidad / Conductor</th>
+              <th>Cendis</th>
+              <th>Guía</th>
+              <th>Mensaje enviado</th>
+              <th>Estatus</th>
+              <th>Llegada Cendis</th>
+              <th>Inicio / Fin Carga</th>
+            </tr>
+          </thead>
+          <tbody id="asigBody">
+            <tr><td colspan="9" class="muted" style="text-align:center; padding: 20px;">Sin asignaciones todavía.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Asignar Cendis / Enviar mensaje -->
+  <div id="assignModal" class="modal-bg hidden">
+    <div class="modal">
+      <h2 id="mTitle">Asignar Cendis</h2>
+      <div class="muted" id="mSub"></div>
+
+      <label class="field">Cendis destino para cargar *
+        <select id="mCendis">
+          <option value="G1">G1</option>
+          <option value="G2">G2</option>
+          <option value="G4">G4</option>
+          <option value="G5">G5</option>
+          <option value="LY">LY (La Yaguara)</option>
+          <option value="Care">Care</option>
+          <option value="ALMACEN CUA">ALMACEN CUA</option>
+          <option value="CEDIS TECNO">CEDIS TECNO</option>
+          <option value="SERV GENERALES">SERV GENERALES</option>
+          <option value="VENTAS ONLINE">VENTAS ONLINE</option>
+        </select>
+      </label>
+
+      <label class="field">N° de Guía (opcional)
+        <input id="mGuia" type="text" placeholder="Ej: 458921" />
+      </label>
+
+      <label class="field">Mensaje / instrucción para el conductor *
+        <textarea id="mMsg" rows="3" placeholder="Ej: Presentarse en Muelle 3 para carga ruta Valencia."></textarea>
+      </label>
+
+      <label class="field hidden" id="pinField">PIN de Sala de Control *
+        <input id="mPin" type="password" placeholder="Ingresa el PIN configurado" />
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="btn" id="mCancel">Cancelar</button>
+        <a id="mWaBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener">Abrir en WhatsApp</a>
+        <button type="button" class="btn btn-primary" id="mSend">Enviar Asignación a la App</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzynYtHgCF774_1pNa11AK8QOMA4CnysksCF7VNjYdV1iEDTTE5oNP3dwP_jaPnwYu8/exec";
+
+    const $ = id => document.getElementById(id);
+    let state = { unidades: [], asignaciones: [], filter: "patio", requierePin: false, selected: null };
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+    function badgeCls(st) {
+      if (st === "DISPONIBLE EN PATIO" || st === "CARGA FINALIZADA" || st === "Carga finalizada") return "badge patio";
+      if (st === "ASIGNADO A CENDIS" || st === "EN CENDIS" || st === "Pendiente llegada" || st === "En Cendis") return "badge asig";
+      if (st === "CARGANDO" || st === "Cargando") return "badge load";
+      if (st === "EN RUTA" || st === "DESCARGA COMPLETADA" || st === "Salió de planta") return "badge ok";
+      if (st === "DESCARGANDO") return "badge warn";
+      if (st === "AVERÍA / RETRASO") return "badge err";
+      return "badge";
+    }
+    function showAlert(msg, kind) {
+      const box = $("statusAlert");
+      box.className = `alert ${kind || "ok"}`;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+    function onlyHour(txt) {
+      if (!txt) return "—";
+      const p = String(txt).split(" ");
+      return p.length > 1 ? p[1].slice(0, 5) : String(txt);
+    }
+
+    function updateKpis() {
+      const u = state.unidades;
+      $("kPatio").textContent = u.filter(x => x.estatus === "DISPONIBLE EN PATIO").length;
+      $("kAsig").textContent = u.filter(x => x.estatus === "ASIGNADO A CENDIS").length;
+      $("kCarga").textContent = u.filter(x => ["EN CENDIS", "CARGANDO", "CARGA FINALIZADA"].includes(x.estatus)).length;
+      $("kRuta").textContent = u.filter(x => ["EN RUTA", "EN CLIENTE", "DESCARGANDO"].includes(x.estatus)).length;
+      $("kAlerta").textContent = u.filter(x => x.estatus === "AVERÍA / RETRASO").length;
+    }
+
+    function renderUnits() {
+      const q = $("qSearch").value.trim().toLowerCase();
+      const tipo = $("qTipo").value;
+      const cendis = $("qCendis").value;
+      const f = state.filter;
+
+      const list = state.unidades.filter(u => {
+        if (f === "patio" && u.estatus !== "DISPONIBLE EN PATIO") return false;
+        if (f === "carga" && !["ASIGNADO A CENDIS", "EN CENDIS", "CARGANDO", "CARGA FINALIZADA"].includes(u.estatus)) return false;
+        if (f === "ruta" && !["EN RUTA", "EN CLIENTE", "DESCARGANDO", "DESCARGA COMPLETADA"].includes(u.estatus)) return false;
+        if (f === "alerta" && u.estatus !== "AVERÍA / RETRASO") return false;
+        if (tipo && u.tipo !== tipo) return false;
+        if (cendis && u.cendisActual !== cendis && u.cendisAsignado !== cendis) return false;
+        if (q) {
+          const hay = `${u.placa} ${u.nombre} ${u.empresa}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const tbody = $("unitsBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="muted" style="text-align:center; padding: 20px;">No hay unidades en esta vista.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(u => {
+        const cendisInfo = u.cendisAsignado
+          ? `<strong>${esc(u.cendisAsignado)}</strong><div class="muted">${esc(u.mensajeControl || "Asignado")}</div>`
+          : esc(u.cendisActual || "—");
+        const iniFin = (u.horaInicioCarga || u.horaFinCarga)
+          ? `${onlyHour(u.horaInicioCarga)} → ${onlyHour(u.horaFinCarga)}`
+          : "—";
+        const dur = u.duracionCargaMin !== "" ? `<strong>${esc(u.duracionCargaMin)} min</strong>` : "—";
+        return `
+          <tr>
+            <td>
+              <strong>${esc(u.placa)}</strong> <span class="muted">· ${esc(u.tipo)}</span>
+              <div class="muted">${esc(u.nombre)}${u.empresa ? " · " + esc(u.empresa) : ""}</div>
+            </td>
+            <td><span class="${badgeCls(u.estatus)}">${esc(u.estatus)}</span></td>
+            <td>${cendisInfo}</td>
+            <td class="mono">${esc(u.guia || "—")}</td>
+            <td class="mono">${onlyHour(u.horaLlegadaCendis)}</td>
+            <td class="mono">${iniFin}</td>
+            <td>${dur}</td>
+            <td class="muted">${esc(u.fechaEvento || "—")}<br>${esc(u.ultimaAccion || "")}</td>
+            <td><button type="button" class="btn btn-primary" data-placa="${esc(u.placa)}">Asignar / Msg</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("button[data-placa]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const u = state.unidades.find(x => x.placa === btn.dataset.placa);
+          if (u) openModal(u);
+        });
+      });
+    }
+
+    function renderAsignaciones() {
+      const tbody = $("asigBody");
+      if (!state.asignaciones.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="muted" style="text-align:center; padding: 20px;">Aún no se han enviado asignaciones desde Sala de Control.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = state.asignaciones.map(a => `
+        <tr>
+          <td class="mono">${esc(a.id)}</td>
+          <td class="mono">${esc(a.fechaAsignacion)}</td>
+          <td><strong>${esc(a.placa)}</strong><div class="muted">${esc(a.nombre)} · ${esc(a.tipo)}</div></td>
+          <td><strong>${esc(a.cendisAsignado)}</strong></td>
+          <td class="mono">${esc(a.guia || "—")}</td>
+          <td>${esc(a.mensaje || "—")}</td>
+          <td><span class="${badgeCls(a.estatus)}">${esc(a.estatus)}</span></td>
+          <td class="mono">${onlyHour(a.horaLlegadaCendis)}</td>
+          <td class="mono">${(a.horaInicioCarga || a.horaFinCarga) ? `${onlyHour(a.horaInicioCarga)} → ${onlyHour(a.horaFinCarga)}` : "—"}</td>
+        </tr>
+      `).join("");
+    }
+
+    function updateWaLink() {
+      const u = state.selected;
+      if (!u) return;
+      const cendis = $("mCendis").value;
+      const guia = $("mGuia").value.trim();
+      const msg = $("mMsg").value.trim();
+      const txt = `DAMASCO LOGÍSTICA — ASIGNACIÓN\nUnidad: ${u.placa} (${u.nombre})\nDirígete a cargar en: ${cendis}${guia ? "\nGuía: " + guia : ""}${msg ? "\nInstrucción: " + msg : ""}\nAl llegar, repórtalo en la App (Llegó al Cendis / Inició carga / Fin de carga).`;
+      $("mWaBtn").href = `https://wa.me/?text=${encodeURIComponent(txt)}`;
+    }
+
+    function openModal(u) {
+      state.selected = u;
+      $("mTitle").textContent = `Asignar Cendis — ${u.placa}`;
+      $("mSub").textContent = `${u.nombre} · ${u.tipo}${u.empresa ? " · " + u.empresa : ""} · Estatus actual: ${u.estatus}`;
+      $("mCendis").value = u.cendisAsignado || u.cendisActual || "G2";
+      $("mGuia").value = u.guia || "";
+      $("mMsg").value = u.mensajeControl || "";
+      $("pinField").classList.toggle("hidden", !state.requierePin);
+      updateWaLink();
+      $("assignModal").classList.remove("hidden");
+    }
+
+    async function loadData(showMsg) {
+      try {
+        const res = await fetch(`${API_URL}?action=panel_control&_=${Date.now()}`);
+        const data = await res.json();
+        if (!data || !data.ok) {
+          showAlert("El servidor aún no tiene instalada la versión v2 de AppConductores.gs (falta action=panel_control).", "warn");
+          return;
+        }
+        state.unidades = data.unidades || [];
+        state.asignaciones = data.asignaciones || [];
+        state.requierePin = Boolean(data.requierePin);
+        $("lblUpdated").textContent = "Actualizado: " + (data.actualizado || "").split(" ")[1];
+        updateKpis();
+        renderUnits();
+        renderAsignaciones();
+        if (showMsg) showAlert("Panel actualizado ✓", "ok");
+      } catch (_) {
+        showAlert("No se pudo conectar con Google Sheets. Verifica que AppConductores.gs v2 esté publicado.", "err");
+      }
+    }
+
+    async function sendAssignment() {
+      const u = state.selected;
+      if (!u) return;
+      const cendisDestino = $("mCendis").value;
+      const guia = $("mGuia").value.trim();
+      const mensaje = $("mMsg").value.trim();
+      const pin = $("mPin").value.trim();
+      if (!mensaje) {
+        showAlert("Escribe un mensaje o instrucción para el conductor.", "warn");
+        return;
+      }
+      if (state.requierePin && !pin) {
+        showAlert("Ingresa el PIN de Sala de Control.", "warn");
+        return;
+      }
+
+      $("mSend").disabled = true;
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            tipoOperacion: "asignar",
+            placa: u.placa,
+            tipo: u.tipo,
+            idConductor: u.idConductor,
+            nombre: u.nombre,
+            empresa: u.empresa,
+            cendisDestino,
+            guia,
+            mensaje,
+            pin
+          })
+        });
+        $("assignModal").classList.add("hidden");
+        showAlert(`Asignación enviada a ${u.placa} → ${cendisDestino} ✓ (el conductor la verá en su App en segundos).`, "ok");
+        setTimeout(() => loadData(false), 1800);
+      } catch (_) {
+        showAlert("Error al enviar la asignación. Intenta de nuevo.", "err");
+      } finally {
+        $("mSend").disabled = false;
+      }
+    }
+
+    // Events
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        const isHist = state.filter === "historial";
+        $("unitsCard").classList.toggle("hidden", isHist);
+        $("asigCard").classList.toggle("hidden", !isHist);
+        renderUnits();
+      });
+    });
+
+    ["qSearch", "qTipo", "qCendis"].forEach(id => $(id).addEventListener("input", renderUnits));
+    ["mCendis", "mGuia", "mMsg"].forEach(id => $(id).addEventListener("input", updateWaLink));
+    $("btnRefresh").addEventListener("click", () => loadData(true));
+    $("mCancel").addEventListener("click", () => $("assignModal").classList.add("hidden"));
+    $("mSend").addEventListener("click", sendAssignment);
+
+    loadData(false);
+    setInterval(() => { if (!document.hidden && $("assignModal").classList.contains("hidden")) loadData(false); }, 15000);
+  </script>
+</body>
+</html>
